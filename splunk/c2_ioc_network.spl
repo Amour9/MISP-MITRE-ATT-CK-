@@ -1,0 +1,4 @@
+index=sysmon EventCode=3
+| lookup misp_iocs value AS DestinationIp OUTPUT type AS ioc_type event_id event_info attack tlp
+| where ioc_type="ip-dst" AND isnotnull(event_id)
+| table _time host User Image DestinationIp DestinationPort event_id attack tlp

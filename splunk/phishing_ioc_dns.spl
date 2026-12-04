@@ -1,0 +1,4 @@
+index=sysmon EventCode=22
+| lookup misp_iocs value AS QueryName OUTPUT type AS ioc_type event_id event_info attack tlp
+| where ioc_type="domain" AND isnotnull(event_id)
+| table _time host User QueryName Image event_id attack tlp
